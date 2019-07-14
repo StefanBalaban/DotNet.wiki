@@ -1,18 +1,18 @@
 # Tipovi relacija
-Po načinu kako se povezane relacija može biti tight ili loose.
+Po načinu kako su povezane, relacija može biti tight ili loose.
 ## Tight
 Tight relacije su one gdje promjene na jednoj klasi direkno utiče na drugu klasu, što zahtjeva ponovno kompajliranje obje klase.
 
-Primjer ovoga u C#-u je nasljeđivanje, ako izmjenimo baznu klasu sve pod klase moramo također kompajlirat. Također može se deisiti da se mora svaka pod klasa izmjeniti što pravi probleme ako imamo višestruko nasljeđivanje.
+Primjer ovoga u C#-u je nasljeđivanje, ako izmjenimo baznu klasu sve pod klase moramo također kompajlirat. Također može se deisiti da se mora svaka podklasa izmjeniti što pravi probleme ako imamo višestruko nasljeđivanje.
 ## Loose
-Sa loose relacijama promjena na jednoj klasi ne utiče direknto i samo sa klasa koja se mijenja se mora ponovo kompajlirat.
+Sa loose relacijama promjena na jednoj klasi ne utiče direknto na klase sa kojima je u relaciji, i samo klasa koja se mijenja se mora ponovo kompajlirat.
 Loosely coupled kod možemo slobodnije mijenjat.
 
 Primjer loose relacije je kompozicija, odnosno deklarisanje jedne klase kao atribut ili polje na drugoj klasi.
 # Nasljeđivanje
-Nasljeđivanje koristimo za Is-A (nešto je nešto) tip relacije. Atributi, polja i metode koje daklerišemo u baznoj klasi ćemo po defaultu imati u pod klasi. 
+Nasljeđivanje koristimo za Is-A (nešto je nešto) tip relacije. Atributi, polja i metode koje deklarišemo u baznoj klasi ćemo po defaultu imati u podklasi. 
 
-Konstruktor se ne nasljeđuje ali iz pod klase možemo zvati konstruktor bazne klase koristeći :base keyword.
+Konstruktor se ne nasljeđuje ali iz podklase možemo zvati konstruktor bazne klase koristeći :base keyword.
 ```
     class Zaposlenik
     {
