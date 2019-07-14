@@ -3,6 +3,7 @@
 Klase, u C#-u i objektono orijentisanim programskim jezicima, su nacrt po kojima se instanciraju objekti u softveru.
 One sadrže atribute (property), polja (field) i metode (method).
 
+### Atribut
 Atribut je član klase sa kojim možemo isčitat i postavit vrijednost privatnog polja te klase.
 Kroz get i set metode postižemo ovo:
 ```
@@ -36,6 +37,6 @@ class Program
         string prezime= stefan.Prezime; // Pozivanje get metode da vratimo vrijednost _prezime
     }
 }
-
-
 ```
+#### Auto-generated atribut
+
