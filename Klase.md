@@ -1,7 +1,7 @@
 # Pojam klase i objekta
 ## Klasa
 Klase, u C#-u i objektono orijentisanim programskim jezicima, su nacrt po kojima se instanciraju objekti u softveru.
-One sadrže atribute (property), polja (field) i metode (method).
+One sadrže atribute (property), polja (field), konstruktore i metode (method).
 ### Polje
 Polje je privatni član klase u kojem se nalazi neka vrijednost vezana za logiku te klase. 
 ```
@@ -55,3 +55,69 @@ public class Osoba
     public string Prezime {get; set;}
 }
 ```
+### Konstruktor
+Konstruktor je funkcija koja se poziva pri instanciranju jedne klase, kroz njega možemo postaviti objekat sa nekim inicijalnim vrijednostima.
+Jedna klasa može imati više kontruktora i ako nismo deklarisali nijedan kompajler će napraviti defaultni.
+```
+public class Osoba
+{
+    public Osoba()
+    {
+    }
+    public Osoba(string ime, string prezime)
+    {
+        Ime = ime;
+        Prezime = prezime;
+    }
+    public string Ime {get; set;}
+    public string Prezime {get; set;}
+}
+```
+Sa :this keyword-om možemo iz jednog konstruktora pozvati druge
+```
+public class Osoba
+{
+    public Osoba()
+    {
+    }
+    public Osoba(int godine)
+    {
+        Godine = godine;
+    }
+    public Osoba(string ime, string prezime, int godine)
+        :this(godine)
+    {
+        Ime = ime;
+        Prezime = prezime;
+    }
+    public int Godine {get; set;}
+    public string Ime {get; set;}
+    public string Prezime {get; set;}
+}
+```
+### Metoda
+Metoda je član klase sa kojim definišemo neku logiku koja će klasa izvršavati. Mogu biti javne ili privatne, te mogu vraćati neku vrijednost po pozivu ili biti void odnosno da ne vraćaju nikakvu vrijednost.
+
+## Objekat
+Objekat je instanca jedne klase. Da bi instancirali jednu klasu na objekat potrebno je koristiti new operator koji alocira memoriju na heap-u taj objekat. I dok se objekat koristi u aplikaciji, odnosno dok postoji na stack-u referenca na taj objekat on će biti instanciran, kad na stack-u nemamo više referencu na taj objekat on će biti dealociran (obrisan) sa GarbageCollection-om.
+
+Iznimka ovoga su klase deklarisane sa keyword-om static, tokom pokretanja aplikacije postojat će jedna instanca ove klase i njoj pristupamo putem imena te klase.
+
+### Objekt inicijalizator
+Sa inicijalizatorom možemo tokom instanciranja podesiti atribute jednog objekta
+```
+class Program
+{
+    static void Main(string[] args)
+    {
+        Osoba stefan = new Osoba()
+        {
+            Ime = Stefan,
+            Prezime = Balaban,
+            Godine = 22
+        };        
+    }
+}
+```
+
+
