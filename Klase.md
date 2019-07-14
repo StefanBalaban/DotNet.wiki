@@ -1,7 +1,7 @@
 # Pojam klase i objekta
 ## Klasa
-Klase, u C#-u i objektono orijentisanim programskim jezicima, su nacrt po kojima se instanciraju objekti u softveru.
-One sadrže atribute (property), polja (field), konstruktore i metode (method).
+Klase, u C#-u i objektno orijentisanim programskim jezicima, su nacrt po kojima se instanciraju objekti u aplikaciji.
+One sadrže atribute (property), polja (field), konstruktore (constructor) i metode (method).
 ### Polje
 Polje je privatni član klase u kojem se nalazi neka vrijednost vezana za logiku te klase. 
 ```
@@ -31,7 +31,6 @@ public class Osoba
         set { _prezime = value; }
     }
 }
-// ... 
 class Program
 {
     static void Main(string[] args)
@@ -47,7 +46,7 @@ class Program
 }
 ```
 #### Auto-implemented atribut
-Imamo i auto-implemented atribute koje koristimo kada nemamo nikakvu dodatnu logiku za polja i pristup im. Kompajler automatski generiše privatno polje na koje atribut podesešava i vraća vrijednost.
+Imamo i auto-implemented atribute koje koristimo kada nemamo nikakvu dodatnu logiku za polja sem podešavanja i vraćanja vrijednosti. Kompajler automatski generiše privatno polje na koje atribut podesešava i vraća vrijednost.
 ```
 public class Osoba
 {
@@ -56,12 +55,12 @@ public class Osoba
 }
 ```
 ### Konstruktor
-Konstruktor je funkcija koja se poziva pri instanciranju jedne klase, kroz njega možemo postaviti objekat sa nekim inicijalnim vrijednostima.
-Jedna klasa može imati više kontruktora i ako nismo deklarisali nijedan kompajler će napraviti defaultni.
+Konstruktor je član klase koji se poziva pri instanciranju jedne klase, kroz njega možemo postaviti inicijalne vrijednosti objekta
+Jedna klasa može imati više kontruktora. A ako nismo deklarisali nijedan konstruktor, kompajler će napraviti defaultni.
 ```
 public class Osoba
 {
-    public Osoba()
+    public Osoba() // Defaultni - ne prima ni jedan parametar
     {
     }
     public Osoba(string ime, string prezime)
@@ -76,16 +75,13 @@ public class Osoba
 Sa :this keyword-om možemo iz jednog konstruktora pozvati druge
 ```
 public class Osoba
-{
-    public Osoba()
-    {
-    }
+{    
     public Osoba(int godine)
     {
         Godine = godine;
     }
-    public Osoba(string ime, string prezime, int godine)
-        :this(godine)
+    public Osoba(string ime, string prezime, int godine) 
+        :this(godine) // Ovaj konstruktor će pozvati ovog iznad sebe
     {
         Ime = ime;
         Prezime = prezime;
@@ -96,12 +92,24 @@ public class Osoba
 }
 ```
 #### Instanciranje kolekcija
-Ako imamo kolekciju kao atribut ili polje u klasi, best practice je instancirati u konstruktoru. Inače rizikujemo nullreference exception ako probamo pozvat metodu te kolekcije a nije prethodno instancirana.
+Ako imamo kolekciju kao atribut ili polje u klasi, best practice je instancirati u konstruktoru ili u istoj liniji gdje je deklarisana. Inače rizikujemo nullreference exception ako probamo pozvat neku metodu, tipa .Add(), te kolekcije.
 ### Metoda
 Metoda je član klase sa kojim definišemo neku logiku koja će klasa izvršavati. Mogu biti javne ili privatne, te mogu vraćati neku vrijednost po pozivu ili biti void odnosno da ne vraćaju nikakvu vrijednost.
 
+Potpis metode je njeno ime, tip podatka koji vraća (ili void) i broj parametara.
+#### Params modifier
+Sa params keyword-om u parametru metode naglašavamo da je broj parametara varijabilan i da se kao parametar šalje array.
+#### Ref modifier
+Sa ref keyword-om u parametru metode omogućavamo da parametar se proslijedi po referenci. To znači da u metodu možemo proslijediti neku vrijednost koja će se izmjeniti u metodi i kad se metoda završi ta vrijednost će ostati izmjenjena.
+### Access modifier
+Sa access modifier-ima određujemo kako i odakle se može pristupiti klasi, poljima, atributima i metodama.
+Imamo ih 4:
+- Public - javni pristup
+- Private - pristup samo unutar klase
+- Protected - pristup samo unutar klase i klasa koje nasljeđuju ovu klasu
+- Internal - pristup samo unutar class libary-a
 ## Objekat
-Objekat je instanca jedne klase. Da bi instancirali jednu klasu na objekat potrebno je koristiti new operator koji alocira memoriju na heap-u taj objekat. I dok se objekat koristi u aplikaciji, odnosno dok postoji na stack-u referenca na taj objekat on će biti instanciran, kad na stack-u nemamo više referencu na taj objekat on će biti dealociran (obrisan) sa GarbageCollection-om.
+Objekat je instanca jedne klase. Da bi instancirali jednu klasu na objekat potrebno je koristiti new operator koji alocira memoriju na heap-u taj objekat. I dok se objekat koristi u aplikaciji, odnosno dok postoji na stack-u referenca na taj objekat on će biti instanciran. Kad na stack-u nemamo više referencu na taj objekat on će biti dealociran (obrisan) sa GarbageCollection-om.
 
 Iznimka ovoga su klase deklarisane sa keyword-om static, tokom pokretanja aplikacije postojat će jedna instanca ove klase i njoj pristupamo putem imena te klase.
 
