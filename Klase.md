@@ -95,6 +95,8 @@ public class Osoba
     public string Prezime {get; set;}
 }
 ```
+#### Instanciranje kolekcija
+Ako imamo kolekciju kao atribut ili polje u klasi, best practice je instancirati u konstruktoru. Inače rizikujemo nullreference exception ako probamo pozvat metodu te kolekcije a nije prethodno instancirana.
 ### Metoda
 Metoda je član klase sa kojim definišemo neku logiku koja će klasa izvršavati. Mogu biti javne ili privatne, te mogu vraćati neku vrijednost po pozivu ili biti void odnosno da ne vraćaju nikakvu vrijednost.
 
