@@ -16,7 +16,7 @@ Boxing je proces gdje smještamo neku value tip vrijednost u objekat i onda bara
     }
 ```
 # Unboxing
-Unboxing je obrnut proces gjde eksplicitno cast-amo neku reference tip vrijednost na value tip. Ovaj proces također ima penal na performansu aplikacije.
+Unboxing je obrnut proces gdje eksplicitno cast-amo neku reference tip vrijednost na value tip. Ovaj proces također ima penal na performansu aplikacije.
 ```
     class Program
     {
