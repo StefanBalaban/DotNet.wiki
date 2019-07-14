@@ -34,6 +34,32 @@ Konstruktor se ne nasljeđuje ali iz podklase možemo zvati konstruktor bazne kl
         private List<Zaposlenik> Podredjeni = new List<Zaposlenik>();
     }
 ```
+## Upcasting
+Upcasting je proces gdje pretvaramo podklasu u baznu klasu, to radimo putem implicitne konverzije. 
+U pozadini, kada kreiramo baznu klasu iz implicitne konverzije podklase, imat ćemo objekat koji je samo referenca na podklasu.
+```
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Manager podklasa = new Manager();
+            Zaposlenik baznaKlasa = podklasa;
+        }
+    }
+```
+## Downcasting
+Downcasting je proces gdje pretvaramo baznu klasu u podklasu, to radimo putem eksplicitne konverzije. Također možemo koristiti as keyword da izbjegnemo casting, koji može izazvati error.
+```
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Zaposlenik baznaKlasa = new Zaposlenik();
+            Manager podklasa = (Manager)baznaKlasa;
+            podklasa = (baznaKlasa as Manager);
+        }
+    }
+```
 # Kompozicija
 Kopmoziciju koristimo gdje imamo Has-A (nešto ima nešto) tip relacije. Kompozitnu klasu deklarišemo kao atribut ili polje na drugoj klasi, ta klasa će onda moći koristit sve funkcionalnosti te klase.
 
