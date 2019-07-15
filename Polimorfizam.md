@@ -21,3 +21,27 @@ class Zaposlenik
 ```
 ## Korištenje jedinstvenog interfejsa
 Za gornji slučaj mogli bi imati `List<Zaposlenik>` kolekciju koja bi sardžavala i zaposlenike i menadžere, i onda bi kroz jedan foreachloop imali poziv na ProvjeriStatus() metodu svakog člana kolekcije. Na taj način bi mogli provjeriti status i zaposlenika i menadžera koristeći jedinstven interfejs.
+# Abstract klase
+Klase sa abstract keyword-om ne mogu biti instancirane, njih možemo samo nasljediti.
+
+Abstract klasa može sadržavati abstract metode koje nemaju svoju implementaciju već samo deklarisan potpis metode. Svaka klasa koja nasljedi abstract klasu sa abstract metodom mora override tu metodu i napisati implementaciju za nju.
+```
+abstract public class Oblik
+    {
+        public void Pozicija(int x, int y)
+        {
+            Console.WriteLine($"Objekat se trenutno nalazi {x}:{y}");
+        }
+        abstract public float Povrsina();
+    }
+    public class Pravougaonik : Oblik
+    {
+        private float _duzina;
+        private float _sirina;
+        public override float Povrsina()
+        {
+            return _sirina * _duzina;
+        }
+    }
+```
+
