@@ -15,4 +15,7 @@ Repository služi za vježbanje .NET-a, solution sadrži klase a u wiki-u se nal
 - [Dynamic](https://github.com/StefanBalaban/DotNet/wiki/Dynamic)
 - [Exceptions](https://github.com/StefanBalaban/DotNet/wiki/Exceptions)
 ## O .NET okruženju
+- Value tipovi [TODO]
+- Reference tipovi [TODO]
+- Garbage collection [TODO]
 - [Boxing i unboxing](https://github.com/StefanBalaban/DotNet/wiki/Boxing-i-unboxing)
