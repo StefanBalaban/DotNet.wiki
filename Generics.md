@@ -2,6 +2,8 @@ Sa generic osiguravamo type safety, odnosno možemo praviti metode, kolekcije i 
 
 # Izvedba
 Deklarišemo klasu sa uglastim zagradama na kraju imena, unutar uglastih zagrada pišemo unesemo placeholdere za tipove vrijednosti. Te placeholdere onda koristimo unutar klase na metodama i atributama.
+
+Možemo imati obične klase koje sadrže generic metode.
  
 Kada instanciramo klasu na objekat potrebno je unutar uglastih zagrada navesti tip podatka koji će se koristiti u klasi.
 ```
