@@ -11,8 +11,8 @@ Repository služi za vježbanje .NET-a, solution sadrži klase a u wiki-u se nal
 - [Event](https://github.com/StefanBalaban/DotNet/wiki/Event)
 - [Extension metode](https://github.com/StefanBalaban/DotNet/wiki/Extension-metode)
 - [LINQ](https://github.com/StefanBalaban/DotNet/wiki/LINQ)
-- [Nullable tipovi]()
-- [Dynamic]()
-- [Exceptions]()
+- [Nullable tipovi](https://github.com/StefanBalaban/DotNet/wiki/Nullable-tipovi)
+- [Dynamic](https://github.com/StefanBalaban/DotNet/wiki/Dynamic)
+- [Exceptions](https://github.com/StefanBalaban/DotNet/wiki/Exceptions)
 ## O .NET okruženju
 - [Boxing i unboxing](https://github.com/StefanBalaban/DotNet/wiki/Boxing-i-unboxing)
