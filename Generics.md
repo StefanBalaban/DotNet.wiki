@@ -1,7 +1,7 @@
-Sa generic osiguravamo type safety, odnosno možemo praviti metode, kolekcije i interfejse koje će raditi samo sa jednim tipom podataka
+Sa generic osiguravamo type safety, odnosno možemo praviti klase i metode kojima unaprijed deklarišemo tip na koji će radit.
 
 # Izvedba
-Deklarišemo klasu sa uglastim zagradama na kraju imena, unutar uglastih zagrada pišemo unesemo placeholdere za tipove vrijednosti. Te placeholdere onda koristimo unutar klase na metodama i atributama.
+Deklarišemo klasu sa uglastim zagradama na kraju imena, unutar uglastih zagrada pišemo placeholdere za tipove vrijednosti. Te placeholdere onda koristimo unutar klase na metodama i atributama.
 
 Možemo imati obične klase koje sadrže generic metode.
  
