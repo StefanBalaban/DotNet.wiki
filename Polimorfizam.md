@@ -44,4 +44,72 @@ abstract public class Oblik
         }
     }
 ```
+# Interface
+Interface je ugovor sa kojim definišemo atribute i metode koje klasa, koja implementira interface, mora imati implementirane. U interface-u deklarišemo samo poptis metode. Za razliku od abstract klasa jedna klasa može implementirati više interface-a.
+
+Interface-i su nam korisni kada želimo definisati neke funkcionalnosti koje su univerzalne, a implementacija tih funkcionalnosti može biti drugačija. Također se postiže loosely coupled kod kada koristimo interface-e.
+
+Konvencija je da se naziv interface-a prefiksira sa slovom I.
+```
+    public interface IKafic
+    {
+        public void PosluziKafu();
+    }
+    public interface ISlasticarna
+    {
+        public void NapraviTortu();
+    }
+    public class PalmaSarajevo : IKafic, ISlasticarna
+    {
+        public void PosluziKafu()
+        {
+            Console.WriteLine("Kafa poslužena");
+        }
+        public void NapraviTortu()
+        {
+            Console.WriteLine("Torta palma napravljena");
+        }
+    }
+    public class KupDobrinja : ISlasticarna
+    {
+        public void NapraviTortu()
+        {
+            Console.WriteLine("Čokoladna torta napravljena");
+        }
+    }
+    public class VatraSarajevo : IKafic
+    {
+        public void PosluziKafu()
+        {
+            Console.WriteLine("Kafa poslužena");
+        }
+    }
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            List<ISlasticarna> slasticarne = new List<ISlasticarna>()
+            {
+                new KupDobrinja(),
+                new PalmaSarajevo()
+            };
+            for (int i = 0; i < slasticarne.Count; i++)
+            {
+                slasticarne[i].NapraviTortu();
+            }
+
+            List<IKafic> kafici = new List<IKafic>()
+            {
+                new VatraSarajevo(),
+                new PalmaSarajevo()
+            };
+            foreach(var kafic in kafici)
+            {
+                kafic.PosluziKafu();
+            }
+        }
+    }
+```
+
+
 
