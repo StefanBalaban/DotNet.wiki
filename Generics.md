@@ -26,3 +26,15 @@ Kada instanciramo klasu na objekat potrebno je unutar uglastih zagrada navesti t
         }
     }
 ```
+## Ograničavanje
+Generic tipovi mogu imati ograničenja za tipove na koje se mogu instancirati. Ta ograničenja su:
+- Po specifičnoj klasi
+- Po struct-i, odnosno value tipovima
+- Po class-i, odnosno reference tipovima
+```
+Public class Ogranicena<T> where T : struct, new() 
+{
+	// Kod
+}
+
+```
