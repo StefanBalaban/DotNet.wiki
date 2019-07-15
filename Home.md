@@ -6,5 +6,13 @@ Repository služi za vježbanje .NET-a, solution sadrži klase a u wiki-u se nal
 - [Relacije između klasa](https://github.com/StefanBalaban/DotNet/wiki/Relacije-izme%C4%91u-klasa)
 - [Polimorfizam](https://github.com/StefanBalaban/DotNet/wiki/Polimorfizam)
 - [Generics](https://github.com/StefanBalaban/DotNet/wiki/Generics)
+- [Delegates](https://github.com/StefanBalaban/DotNet/wiki/Delegates)
+- [Lambda izraz]()
+- [Event](https://github.com/StefanBalaban/DotNet/wiki/Event)
+- [Extension metode](https://github.com/StefanBalaban/DotNet/wiki/Extension-metode)
+- [LINQ](https://github.com/StefanBalaban/DotNet/wiki/LINQ)
+- [Nullable tipovi]()
+- [Dynamic]()
+- [Exceptions]()
 ## O .NET okruženju
 - [Boxing i unboxing](https://github.com/StefanBalaban/DotNet/wiki/Boxing-i-unboxing)
