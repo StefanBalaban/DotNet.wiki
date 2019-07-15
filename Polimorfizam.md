@@ -20,4 +20,4 @@ class Zaposlenik
     }
 ```
 ## Korištenje jedinstvenog interfejsa
-Za gornji slučaj mogli bi imati List<Zaposlenik> kolekciju koja bi sardžavala i zaposlenike i menadžere, i onda bi kroz jedan foreachloop imali poziv na ProvjeriStatus() metodu svakog člana kolekcije. Na taj način bi mogli provjeriti status i zaposlenika i menadžera koristeći jedinstven interfejs.
+Za gornji slučaj mogli bi imati `List<Zaposlenik>` kolekciju koja bi sardžavala i zaposlenike i menadžere, i onda bi kroz jedan foreachloop imali poziv na ProvjeriStatus() metodu svakog člana kolekcije. Na taj način bi mogli provjeriti status i zaposlenika i menadžera koristeći jedinstven interfejs.
